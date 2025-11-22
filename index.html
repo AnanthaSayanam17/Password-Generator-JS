@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body
+    style="
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 15rem;
+    "
+  >
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        background-color: rgb(11, 74, 133);
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <h1>PASSWORD GENERATOR</h1>
+      <div>
+        <input
+          id="generatedPassword"
+          type="text"
+          disabled
+          style="padding: 10px; width: 250px; color: black"
+        />
+        <button
+          style="
+            padding: 10px;
+            background-color: bisque;
+            color: black;
+            border: none;
+            cursor: pointer;
+          "
+          onclick="copied()"
+        >
+          COPY
+        </button>
+      </div>
+      <div style="display: flex; gap: 20px; margin-top: 20px">
+        <p style="margin: 0">Password length</p>
+        <input
+          id="passwordLength"
+          type="number"
+          min="4"
+          max="20"
+          style="width: 30px; height: 20px"
+          value="20"
+        />
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <div style="margin-top: 20px">
+          <label for="">Include UpperCase</label>
+          <input type="checkbox" checked onchange="checkedUpper()" />
+        </div>
+        <div style="margin-top: 20px">
+          <label for="">Include LowerCase</label>
+          <input type="checkbox" checked onchange="checkedLower()" />
+        </div>
+        <div style="margin-top: 20px">
+          <label for="">Include Numbers</label>
+          <input type="checkbox" checked onchange="checkedNum()" />
+        </div>
+        <div style="margin-top: 20px">
+          <label for="">Include Symbols</label>
+          <input type="checkbox" checked onchange="checkedSymbol()" />
+        </div>
+      </div>
+      <div>
+        <button
+          id="generatePasswordButton"
+          style="
+            margin-top: 10px;
+            padding: 20px 10px;
+            background-color: bisque;
+            color: black;
+            border: none;
+            font-weight: bolder;
+            cursor: pointer;
+          "
+        >
+          GENERATE PASSWORD
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
