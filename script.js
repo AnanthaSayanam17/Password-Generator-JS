@@ -42,11 +42,21 @@ function copied() {
   alert("Copied to clipboard");
 }
 
-input.addEventListener("input", () => {
-  let val = parseInt(input.value, 10);
+passLen.addEventListener("input", () => {
+  // Allow empty while typing
+  if (passLen.value === "") return;
 
-  if (val > 20) input.value = 20;
-  if (val < 4) input.value = 4;
+  let value = parseInt(passLen.value, 10);
+
+  // Don't clamp until user has typed enough digits
+  if (isNaN(value)) return;
+  if (passLen.value.length < 2 && value < 4) return;
+
+  // Now clamp final values
+  if (value > 20) value = 20;
+  if (value < 4) value = 4;
+
+  passLen.value = value;
 });
 
 btn.addEventListener("click", () => {
