@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Password Generator</title>
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 400px;
+        margin: 20px auto;
+      }
+      label {
+        display: block;
+        margin: 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Password Generator</h2>
+
+    <label
+      ><input type="checkbox" id="uppercase" /> Include Uppercase (A–Z)</label
+    >
+    <label
+      ><input type="checkbox" id="lowercase" /> Include Lowercase (a–z)</label
+    >
+    <label><input type="checkbox" id="numbers" /> Include Numbers (0–9)</label>
+    <label
+      ><input type="checkbox" id="symbols" /> Include Symbols (!@#$…)</label
+    >
+
+    <label>
+      Password Length:
+      <input type="number" id="length" min="4" max="50" value="12" />
+    </label>
+
+    <button onclick="generatePassword()">Generate Password</button>
+
+    <h3>Generated Password:</h3>
+    <input
+      type="text"
+      id="password"
+      style="width: 100%; font-size: 18px"
+      readonly
+    />
+
+    <script>
+      function generatePassword() {
+        const sets = {
+          upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          lower: "abcdefghijklmnopqrstuvwxyz",
+          number: "0123456789",
+          symbol: "!@#$%^&*()_+[]{}<>?,./",
+        };
+
+        const selected = [];
+        if (uppercase.checked) selected.push(sets.upper);
+        if (lowercase.checked) selected.push(sets.lower);
+        if (numbers.checked) selected.push(sets.number);
+        if (symbols.checked) selected.push(sets.symbol);
+
+        const length = parseInt(document.getElementById("length").value);
+
+        if (selected.length === 0) {
+          alert("Select at least one character type.");
+          return;
+        }
+
+        if (length < selected.length) {
+          alert(
+            "Password must be at least as long as the number of selected types."
+          );
+          return;
+        }
+
+        let password = [];
+
+        // Random integer function (Math.random version)
+        function rand(max) {
+          return Math.floor(Math.random() * max);
+        }
+
+        // 1. Add one guaranteed character from each selected group
+        selected.forEach((set) => {
+          password.push(set[rand(set.length)]);
+        });
+
+        // 2. Build a combined pool of characters
+        const pool = selected.join("");
+
+        // 3. Fill the rest of the password
+        while (password.length < length) {
+          password.push(pool[rand(pool.length)]);
+        }
+
+        // 4. Fisher–Yates Shuffle (correct unbiased shuffle)
+        for (let i = password.length - 1; i > 0; i--) {
+          const j = rand(i + 1);
+          [password[i], password[j]] = [password[j], password[i]];
+        }
+
+        document.getElementById("password").value = password.join("");
+      }
+    </script>
+  </body>
+</html>

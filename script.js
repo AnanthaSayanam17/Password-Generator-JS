@@ -42,6 +42,13 @@ function copied() {
   alert("Copied to clipboard");
 }
 
+input.addEventListener("input", () => {
+  let val = parseInt(input.value, 10);
+
+  if (val > 20) input.value = 20;
+  if (val < 4) input.value = 4;
+});
+
 btn.addEventListener("click", () => {
   if (upperCase) {
     let a = Math.floor(Math.random() * uppArr.length);
